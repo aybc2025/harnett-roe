@@ -1,0 +1,39 @@
+.ratio,
+.content {
+  border: 1.5px dashed var(--rule-strong);
+  border-radius: var(--radius);
+  background: transparent;
+}
+
+.ratio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+}
+
+.ratioLabel,
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--ink-soft);
+}
+
+.content {
+  padding: var(--s-5) var(--s-4);
+  text-align: center;
+}
+
+.label {
+  font-weight: 500;
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+}
+
+.body {
+  margin-block-start: var(--s-2);
+  font-size: var(--fs-sm);
+  color: var(--ink-soft);
+  max-inline-size: 46ch;
+  margin-inline: auto;
+}

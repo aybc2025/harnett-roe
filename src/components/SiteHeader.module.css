@@ -1,0 +1,86 @@
+.header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-5);
+  padding: var(--s-4) var(--gutter);
+  /* Solid first: if color-mix is unsupported the declaration is dropped and
+     the header falls back to opaque, rather than to transparent — which
+     would leave the wordmark sitting unreadably on top of scrolling text. */
+  background: var(--ground);
+  background: color-mix(in oklab, var(--ground) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-block-end: 1px solid var(--rule);
+}
+
+.skip {
+  position: absolute;
+  inset-inline-start: var(--gutter);
+  inset-block-start: var(--s-2);
+  padding: var(--s-2) var(--s-3);
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--radius);
+  font-size: var(--fs-sm);
+  transform: translateY(-200%);
+}
+
+.skip:focus-visible {
+  transform: translateY(0);
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  letter-spacing: var(--track-wordmark);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Below 900px the nav is cut, not hidden behind a hamburger: four
+   sections in a linear page do not need navigation, they need scrolling. */
+.nav {
+  display: none;
+}
+
+.contact {
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--verdigris-deep);
+  text-decoration: none;
+  border-block-end: 1px solid var(--verdigris);
+  white-space: nowrap;
+}
+
+@media (min-width: 900px) {
+  .wordmark {
+    font-size: var(--fs-base);
+  }
+
+  .nav {
+    display: flex;
+    gap: var(--s-6);
+    margin-inline-start: auto;
+  }
+
+  .navLink {
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color var(--dur-hover) ease;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .navLink:hover {
+    color: var(--ink);
+  }
+
+  .contact:hover {
+    color: var(--ink);
+  }
+}

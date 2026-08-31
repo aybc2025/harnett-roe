@@ -1,0 +1,77 @@
+.ladder {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  box-shadow: var(--e-1);
+  padding: var(--s-4);
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding-block-end: var(--s-3);
+  border-block-end: 1px solid var(--rule);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 400;
+  line-height: var(--lh-tight);
+}
+
+.axis {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.rows {
+  position: relative;
+  margin-block-start: var(--s-3);
+}
+
+.flash {
+  position: absolute;
+  inset: calc(var(--s-2) * -1);
+  border-radius: var(--radius);
+  background: var(--bronze-wash);
+  pointer-events: none;
+  animation: flash var(--dur-flash) var(--ease-out) forwards;
+}
+
+@keyframes flash {
+  from {
+    opacity: 0.85;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-block-start: var(--s-3);
+  padding-block-start: var(--s-3);
+  border-block-start: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--ink-soft);
+}
+
+.inscription {
+  margin-block-start: var(--s-4);
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  line-height: 1.7;
+  letter-spacing: var(--track-inscription);
+  text-transform: uppercase;
+  color: var(--verdigris-deep);
+  text-align: center;
+}

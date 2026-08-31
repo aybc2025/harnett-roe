@@ -1,0 +1,13 @@
+node_modules
+dist
+.DS_Store
+*.local
+
+# No secrets exist in this project today. These stay so a later one
+# cannot be committed by reflex.
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+service-account*.json

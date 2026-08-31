@@ -1,0 +1,103 @@
+.row {
+  display: grid;
+  grid-template-columns: 5rem 1fr 2.5rem;
+  gap: var(--s-2);
+  align-items: center;
+  padding-block: var(--s-2);
+  border-block-end: 1px solid var(--rule);
+}
+
+.row:last-child {
+  border-block-end: none;
+}
+
+.label {
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.hz {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--ink-soft);
+}
+
+.track {
+  position: relative;
+  block-size: 22px;
+  background: var(--ground);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+/* The zero line. */
+.track::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  inline-size: 1px;
+  background: var(--rule-strong);
+}
+
+/* PHYSICAL PROPERTIES, DELIBERATELY.
+   This is a numeric axis — sharp to the right, flat to the left — and per
+   frontend-craft §4 numeric axes do not mirror under RTL. The row order
+   and the stagger would mirror; this would not. Recorded in CLAUDE.md so
+   the grep for `left:`/`right:` has a documented exception rather than a
+   suspected bug. */
+.fill {
+  position: absolute;
+  inset-block: var(--s-1);
+  left: 50%;
+  width: 50%;
+  border-radius: 2px;
+  transform: scaleX(var(--ratio));
+  transform-origin: left center;
+  /* A transition, not a keyframe: transitions retarget smoothly when a
+     person clicks through four bells quickly. Keyframes would restart. */
+  transition: transform var(--dur-retune) var(--ease-out) var(--delay);
+}
+
+.fill[data-sign='flat'] {
+  left: auto;
+  right: 50%;
+  transform-origin: right center;
+}
+
+.row[data-tuned='true'] .track {
+  background: var(--bronze-wash);
+}
+
+.row[data-tuned='true'] .fill {
+  background: var(--bronze);
+}
+
+.row[data-tuned='false'] .fill {
+  border: 1.5px solid var(--verdigris);
+}
+
+.cents {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  text-align: end;
+}
+
+.row[data-tuned='true'] .cents {
+  color: var(--bronze);
+}
+
+.row[data-tuned='false'] .cents {
+  color: var(--verdigris-deep);
+}
+
+/* Reduced motion: the bar snaps. The event is still announced, by the
+   flash element the ladder mounts alongside it. */
+@media (prefers-reduced-motion: reduce) {
+  .fill {
+    transition: none;
+  }
+}

@@ -1,0 +1,69 @@
+.record {
+  display: block;
+  inline-size: 100%;
+  text-align: start;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: var(--s-3) var(--s-4);
+  min-block-size: 44px;
+  transition:
+    border-color var(--dur-hover) ease,
+    box-shadow var(--dur-hover) ease,
+    transform var(--dur-press) var(--ease-out);
+}
+
+.record:active {
+  transform: scale(0.99);
+}
+
+/* Selected state is border plus elevation, not colour alone. */
+.record[aria-pressed='true'] {
+  border-color: var(--ink);
+  box-shadow: var(--e-2);
+}
+
+.top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.name {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+
+.note {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--bronze);
+}
+
+.meta {
+  display: block;
+  margin-block-start: var(--s-1);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--ink-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .record:hover {
+    border-color: var(--rule-strong);
+  }
+
+  .record[aria-pressed='true']:hover {
+    border-color: var(--ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .record {
+    transition:
+      border-color var(--dur-hover) ease,
+      box-shadow var(--dur-hover) ease;
+  }
+}

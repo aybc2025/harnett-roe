@@ -1,0 +1,115 @@
+.svg {
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.outer {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.inner {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.centre {
+  fill: none;
+  stroke: var(--rule-strong);
+  stroke-width: 0.7;
+  stroke-dasharray: 6 3 1.5 3;
+}
+
+.dim {
+  fill: none;
+  stroke: var(--verdigris);
+  stroke-width: 0.7;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  fill: var(--ink-soft);
+}
+
+.figure {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  fill: var(--verdigris-deep);
+}
+
+/* Deliberate exception to "animate transform and opacity only": there is no
+   transform that makes a line appear to be drawn. This is paint-only, on a
+   handful of static paths, once on mount, never during scroll or
+   interaction. Flagged in CLAUDE.md so it is not later "fixed" into a fade. */
+.draw {
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+  animation: draw var(--dur-draw) var(--ease-out) forwards;
+}
+
+/* .centre sets its own dasharray for the dashed centreline, so while it is
+   drawing it must use the animation dasharray instead. */
+.centre.draw {
+  stroke-dasharray: 1400;
+}
+
+.d1 {
+  animation-delay: 0ms;
+}
+
+.d2 {
+  animation-delay: var(--stagger-draw);
+}
+
+.d3 {
+  animation-delay: calc(var(--stagger-draw) * 2);
+}
+
+.d4 {
+  animation-delay: calc(var(--stagger-draw) * 3);
+}
+
+.d5 {
+  animation-delay: calc(var(--stagger-draw) * 4);
+}
+
+.fade {
+  opacity: 0;
+  animation: fade 400ms 560ms var(--ease-out) forwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fade {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Belt and braces: `animate` is already false under reduced motion, but if
+   a future change forgets to pass it, the drawing still renders complete
+   rather than stuck at zero offset. */
+@media (prefers-reduced-motion: reduce) {
+  .draw {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .centre.draw {
+    stroke-dasharray: 6 3 1.5 3;
+  }
+
+  .fade {
+    animation: none;
+    opacity: 1;
+  }
+}

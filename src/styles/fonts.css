@@ -1,0 +1,42 @@
+/* Self-hosted, not the Google Fonts CDN — linking it would send every
+   visitor's IP to a third party in exchange for nothing.
+
+   The .woff2 files are NOT in this repo: they cannot be fetched from the
+   build environment. See public/fonts/README.md for exactly which files
+   to download and subset. Until they exist, the fallback stacks in
+   tokens.css carry the site — it degrades to Iowan/Palatino/Georgia,
+   a system grotesque, and a system mono. That is a visible downgrade,
+   not a broken page. */
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/fraunces-var.woff2") format("woff2-variations");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  font-variation-settings: "SOFT" 20, "WONK" 1;
+}
+
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/archivo-var.woff2") format("woff2-variations");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/plex-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/plex-mono-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}

@@ -1,0 +1,90 @@
+.hero {
+  max-inline-size: var(--page-max);
+  margin-inline: auto;
+  padding: var(--s-7) var(--gutter) 0;
+}
+
+.copy {
+  max-inline-size: var(--measure);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--fs-hero);
+  font-weight: 400;
+  line-height: var(--lh-hero);
+  letter-spacing: -0.025em;
+  max-inline-size: 11ch;
+}
+
+.sub {
+  margin-block-start: var(--s-4);
+  color: var(--ink-soft);
+  max-inline-size: 38ch;
+}
+
+.cta {
+  display: inline-block;
+  margin-block-start: var(--s-5);
+  padding: var(--s-4) var(--s-5);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  border-radius: var(--radius);
+  transition:
+    background-color var(--dur-hover) ease,
+    transform var(--dur-press) var(--ease-out);
+}
+
+/* The cheapest possible signal that the interface heard the tap. */
+.cta:active {
+  transform: scale(0.97);
+}
+
+.figure {
+  margin: var(--s-5) 0 0;
+}
+
+.caption {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--ink-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cta:hover {
+    background: var(--verdigris-deep);
+  }
+}
+
+@media (min-width: 900px) {
+  .hero {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: var(--s-7);
+    align-items: center;
+    padding-block: var(--s-8) var(--s-7);
+  }
+
+  .sub {
+    font-size: var(--fs-md);
+    max-inline-size: 42ch;
+  }
+
+  .figure {
+    margin-block-start: 0;
+  }
+
+  .caption {
+    text-align: end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta {
+    transition: background-color var(--dur-hover) ease;
+  }
+}

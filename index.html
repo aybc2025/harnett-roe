@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- GitHub Pages cannot set response headers, so the policy lives here.
+         Weaker than a real header (no frame-ancestors) but it does constrain
+         script, style and connect sources. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="icon" type="image/svg+xml" href="/harnett-roe/favicon.svg" />
+    <title>Harnett &amp; Roe, Bellfounders</title>
+    <meta
+      name="description"
+      content="A bell rings five notes at once. Tuning one means bringing all five into agreement. Harnett and Roe cast, tune and hang bells — a fictional foundry, built as a design demonstration."
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

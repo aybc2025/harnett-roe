@@ -1,0 +1,43 @@
+.stage {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  gap: var(--s-3);
+  padding-block: var(--s-4);
+  border-block-end: 1px solid var(--rule);
+}
+
+.stage:last-child {
+  border-block-end: none;
+}
+
+/* The second and last use of bronze on the site. */
+.n {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  line-height: var(--lh-tight);
+  letter-spacing: 0.06em;
+  color: var(--bronze);
+}
+
+.title {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  line-height: var(--lh-tight);
+}
+
+.body {
+  margin-block-start: var(--s-1);
+  font-size: var(--fs-sm);
+  color: var(--ink-soft);
+  max-inline-size: var(--measure);
+}
+
+.figure {
+  display: block;
+  margin-block-start: var(--s-1);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--verdigris-deep);
+}

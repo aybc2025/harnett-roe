@@ -1,0 +1,41 @@
+.footer {
+  border-block-start: 1px solid var(--rule);
+  margin-block-start: var(--s-9);
+  padding: var(--s-6) var(--gutter) var(--s-8);
+}
+
+.inner {
+  max-inline-size: var(--page-max);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.disclosure {
+  font-size: var(--fs-sm);
+  color: var(--ink-soft);
+  max-inline-size: var(--measure);
+}
+
+.colophon {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--ink-soft);
+}
+
+.sep {
+  margin-inline: var(--s-2);
+}
+
+.link {
+  color: var(--verdigris-deep);
+  text-decoration: none;
+  border-block-end: 1px solid var(--verdigris);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover {
+    color: var(--ink);
+  }
+}
